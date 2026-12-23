@@ -70,3 +70,9 @@ test('reserveSpot refuses bad seat counts', () => {
     assert.match(result.error, /1 to 4/);
   }
 });
+
+test('search treats any and empty dates as left out, since some models fill in every input', () => {
+  const result = searchEvents({ category: 'any', from: '', to: '', freeOnly: true });
+  assert.ok(result.ok);
+  assert.deepEqual(result.value.map((event) => event.id), ['evt-01', 'evt-04', 'evt-06', 'evt-08']);
+});

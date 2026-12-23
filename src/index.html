@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lagos Tech Events</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" defer></script>
+    <style>
+      body { margin: 0; background: var(--aic-ground); color: var(--aic-ink); font-family: system-ui, sans-serif; }
+      main { display: grid; gap: 16px; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+      h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
+      p { margin: 0; color: var(--aic-muted); line-height: 1.5; }
+      aiconnect-chat { --aic-inline-height: 620px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Lagos Tech Events</h1>
+      <p>Ask what is on, then reserve a seat. The chat answers on your own AI account and asks before it books.</p>
+      <p><strong>Demo:</strong> the events are sample data and no real booking is made.</p>
+      <aiconnect-chat variant="inline" mcp="/api/mcp" approval="ask" heading="Events assistant" credit
+        system="You help visitors find tech events in Lagos and reserve seats. Search before you recommend an event, and only mention events the tools return. Prices are in naira. Before you reserve, make sure the visitor has named the event and the number of seats. Answer in the visitor's language."
+        suggestions='["What free events are on?", "Any AI events in January 2027?", "Reserve 2 seats at Building with AI Agents"]'
+        tool-labels='{"search_events": "Searching events", "get_event": "Checking the event", "reserve_spot": "Reserving seats"}'></aiconnect-chat>
+    </main>
+    <script>
+      // The model does not know the date, so "this weekend" needs it. This runs before the deferred chat script.
+      const today = new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeZone: 'Africa/Lagos' }).format(new Date());
+      const chat = document.querySelector('aiconnect-chat');
+      chat.setAttribute('system', `${chat.getAttribute('system')} Today is ${today} in Lagos.`);
+    </script>
+  </body>
+</html>

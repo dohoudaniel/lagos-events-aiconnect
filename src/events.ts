@@ -25,29 +25,29 @@ function isDate(value: unknown): value is string {
 
 export type SearchArgs = { category?: unknown; from?: unknown; to?: unknown; freeOnly?: unknown };
 
-// WORKED EXAMPLE: read this one until you can explain every line.
+// Some models fill in every optional input, so "any" and an empty date count as left out.
+const leftOut = (value: unknown): boolean => value == null || value === '' || value === 'any';
+
 export function searchEvents(args: SearchArgs): Result<TechEvent[]> {
   const { category, from, to, freeOnly } = args;
-  if (category != null && !CATEGORIES.some((known) => known === category)) {
-    return fail(`category must be one of ${CATEGORIES.join(', ')}, or left out.`);
+  if (!leftOut(category) && !CATEGORIES.some((known) => known === category)) {
+    return fail(`category must be one of ${CATEGORIES.join(', ')}, or any.`);
   }
-  if (from != null && !isDate(from)) {
+  if (!leftOut(from) && !isDate(from)) {
     return fail('from must be a real date written YYYY-MM-DD, or left out.');
   }
-  if (to != null && !isDate(to)) {
+  if (!leftOut(to) && !isDate(to)) {
     return fail('to must be a real date written YYYY-MM-DD, or left out.');
   }
   const found = events.filter((event) =>
-    (category == null || event.category === category)
-    && (from == null || event.date >= from)
-    && (to == null || event.date <= to)
+    (leftOut(category) || event.category === category)
+    && (!isDate(from) || event.date >= from)
+    && (!isDate(to) || event.date <= to)
     && (freeOnly !== true || event.priceNaira === 0));
   return { ok: true, value: structuredClone(found) };
 }
 
-// YOUR TURN 1
-// Find the event whose id matches. If there is none, fail with a message that tells the model
-// to call search_events for valid ids. Return a copy, as searchEvents does.
+// The event with this id, or an error that tells the model where to get valid ids.
 export function getEvent(args: { id?: unknown }): Result<TechEvent> {
   const event = events.find((candidate) => candidate.id === args.id);
   if (!event) {
@@ -58,13 +58,7 @@ export function getEvent(args: { id?: unknown }): Result<TechEvent> {
 
 export type Reservation = { eventId: string; title: string; seats: number; seatsLeft: number };
 
-// YOUR TURN 2
-// Check in this order, and fail with a clear message each time:
-//   1. the event exists
-//   2. seats is a whole number from 1 to 4
-//   3. the event is not sold out
-//   4. there are enough seats left (say how many are left)
-// Only then take the seats from the event and return the reservation.
+// Takes the seats only after every check passes, so a refused reservation changes nothing.
 export function reserveSpot(args: { id?: unknown; seats?: unknown }): Result<Reservation> {
   const { id, seats } = args;
   const event = events.find((candidate) => candidate.id === id);

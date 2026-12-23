@@ -15,8 +15,8 @@ export const TOOLS: Tool[] = [
       properties: {
         category: {
           type: 'string',
-          enum: [...CATEGORIES],
-          description: 'The kind of event. Leave it out for any category.',
+          enum: ['any', ...CATEGORIES],
+          description: 'The kind of event. Use any unless the visitor named one, so one search covers every category.',
         },
         from: { type: 'string', description: 'The earliest date to include, as YYYY-MM-DD. Leave it out for no start date.' },
         to: { type: 'string', description: 'The latest date to include, as YYYY-MM-DD. Leave it out for no end date.' },
