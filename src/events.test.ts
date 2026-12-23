@@ -76,3 +76,13 @@ test('search treats any and empty dates as left out, since some models fill in e
   assert.ok(result.ok);
   assert.deepEqual(result.value.map((event) => event.id), ['evt-01', 'evt-04', 'evt-06', 'evt-08']);
 });
+
+test('getEvent returns a copy, so changing it leaves the real event alone', () => {
+  const first = getEvent({ id: 'evt-02' });
+  assert.ok(first.ok);
+  first.value.seatsLeft = 999;
+
+  const second = getEvent({ id: 'evt-02' });
+  assert.ok(second.ok);
+  assert.equal(second.value.seatsLeft, 3);
+});
