@@ -38,6 +38,10 @@ The model filled in the optional category on every call and searched one categor
 
 I added an "any" category and made empty dates count as left out. The same question now takes one search and finds all four events. A test covers it.
 
+I reported the cause to AI Connect in [issue #1146](https://github.com/tensorpass/aiconnect/issues/1146), with a script that reproduces it.
+
+
+
 ## Limits
 
 - Seats are kept in memory, so they reset when the server restarts.
