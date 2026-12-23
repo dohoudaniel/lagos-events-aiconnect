@@ -13,11 +13,11 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.3"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   }
 }
